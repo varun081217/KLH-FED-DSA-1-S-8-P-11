@@ -26,11 +26,41 @@ public class GraceMarks {
         return memo[n];
     }
 
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
 
-        int[] units = {1, 2, 5};
+        System.out.print("No. of denominations: ");
+        int count = sc.nextInt();
+
+        if (count <= 0) {
+            System.out.println("Number of denominations must be positive.");
+            sc.close();
+            return;
+        }
+
+        int[] units = new int[count];
+
+        System.out.println("Enter denominations:");
+
+        for (int i = 0; i < count; i++) {
+            units[i] = sc.nextInt();
+
+            if (units[i] <= 0) {
+                System.out.println("Denominations must be positive.");
+                sc.close();
+                return;
+            }
+
+            for (int j = 0; j < i; j++) {
+                if (units[i] == units[j]) {
+                    System.out.println("Duplicate denominations are not allowed.");
+                    sc.close();
+                    return;
+                }
+            }
+        }
 
         System.out.print("Enter target grace marks: ");
         int target = sc.nextInt();
@@ -50,6 +80,7 @@ public class GraceMarks {
 
         sc.close();
     }
+
 
 }
 
