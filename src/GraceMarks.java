@@ -2,29 +2,41 @@ import java.util.Scanner;
 import java.util.Arrays;
 
 public class GraceMarks {
-    static int minUnits(int n, int[] units, int[] memo) {
+
+    static int minUnits(int n, int[] units, int[] memo, int[] choice) {
 
         if (n == 0) {
             return 0;
         }
 
-        if (memo[n] != -1) {
+        if (memo[n] != -2) {
             return memo[n];
         }
 
         int min = Integer.MAX_VALUE;
 
         for (int unit : units) {
+
             if (n >= unit) {
-                int result = 1 + minUnits(n - unit, units, memo);
-                min = Math.min(min, result);
+
+                int subResult = minUnits(n - unit, units, memo, choice);
+
+                if (subResult != -1 && subResult + 1 < min) {
+                    min = subResult + 1;
+                    choice[n] = unit;
+                }
             }
         }
 
-        memo[n] = min;
+        if (min == Integer.MAX_VALUE) {
+            memo[n] = -1;
+        } else {
+            memo[n] = min;
+        }
 
         return memo[n];
     }
+
 
 
     public static void main(String[] args) {
@@ -70,12 +82,39 @@ public class GraceMarks {
         } else {
 
             int[] memo = new int[target + 1];
+            int[] choice = new int[target + 1];
 
-            Arrays.fill(memo, -1);
+            Arrays.fill(memo, -2);
 
-            int answer = minUnits(target, units, memo);
+            int answer = minUnits(target, units, memo, choice);
 
-            System.out.println("Minimum units required: " + answer);
+            if (answer == -1) {
+                System.out.println("Target cannot be achieved with these denominations.");
+            } else {
+                System.out.println("Minimum units required: " + answer);
+
+                if (target == 0) {
+                    System.out.println("No units required.");
+                } else {
+                    System.out.print("Selected combination: ");
+
+                    int remaining = target;
+
+                    while (remaining > 0) {
+                        int selected = choice[remaining];
+
+                        System.out.print(selected);
+
+                        remaining -= selected;
+
+                        if (remaining > 0) {
+                            System.out.print(" + ");
+                        }
+                    }
+
+                    System.out.println();
+                }
+            }
         }
 
         sc.close();
