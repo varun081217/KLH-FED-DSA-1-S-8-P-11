@@ -68,3 +68,41 @@ Here, `n` represents the number of students.
 
 ### 9. Conclusion
 The Duplicate Attendance module successfully identifies repeated student roll numbers using a HashMap. The solution achieves expected O(n) time complexity and O(n) space complexity.
+
+
+
+## W4 – Grace Marks Calculator
+
+**Objective:** Find the minimum number of available units required to reach a given target.
+
+### Concepts Used
+- Recursion
+- Dynamic Programming
+- Memoisation
+- Arrays
+
+### Available Units
+`[1, 2, 5]`
+
+### Example
+Input: `13`
+
+Output: `4`
+
+Explanation: `5 + 5 + 2 + 1 = 13`
+
+### Algorithm
+1. Check the base case (`n == 0`).
+2. Return the stored answer if already calculated.
+3. Try every valid unit.
+4. Recursively calculate the remaining amount.
+5. Store and return the minimum result.
+
+### Complexity
+- Time: O(n × k)
+- Space: O(n), including memoisation and recursion stack.
+
+### Testing
+Tested targets: `0, 1, 4, 8, 13, 16`.
+
+**Status:** Implemented and tested.
